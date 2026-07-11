@@ -1,16 +1,16 @@
-/* Nav e footer partner condivisi — iniettati su ogni pagina.
-   Per i loghi reali: sostituire i .logo-ph con <img src="assets/partners/nome.png"> */
+/* Shared nav and partner footer — injected on every page.
+   For real logos: replace the .logo-ph divs with <img src="assets/partners/name.png"> */
 (function () {
   var pages = [
-    ["index.html", "Chi siamo"],
-    ["msv.html", "Partnership MSV"],
-    ["game.html", "Il Videogioco"],
+    ["index.html", "About"],
+    ["msv.html", "MSV Partnership"],
+    ["game.html", "The Game"],
     ["experience.html", "FS-Xperience"],
     ["fs-lab.html", "FS-X Lab"],
     ["fs-event.html", "FS-X Event"],
-    ["car.html", "La Macchina"],
+    ["car.html", "The Car"],
     ["social.html", "Social"],
-    ["team.html", "Il Team"],
+    ["team.html", "The Team"],
   ];
   var current = location.pathname.split("/").pop() || "index.html";
 
@@ -35,15 +35,15 @@
 
   var footer =
     '<footer class="partners"><div class="partners-inner">' +
-    "<h4>Partner</h4>" +
-    logoRow(["Logo Partner 1", "Logo Partner 2", "Logo Partner 3", "Logo Partner 4"]) +
-    "<h4>Partner tecnici</h4>" +
-    logoRow(["Partner Tecnico 1", "Partner Tecnico 2", "Partner Tecnico 3"]) +
-    "<h4>Circuiti</h4>" +
+    "<h4>Partners</h4>" +
+    logoRow(["Partner Logo 1", "Partner Logo 2", "Partner Logo 3", "Partner Logo 4"]) +
+    "<h4>Technical partners</h4>" +
+    logoRow(["Tech Partner 1", "Tech Partner 2", "Tech Partner 3"]) +
+    "<h4>Circuits</h4>" +
     logoRow(["Monza", "Imola", "Misano", "Mugello", "Vallelunga", "Varano"], "logo-circuit") +
     '<div class="footer-base">' +
     "<span>© 2026 FS-X · Passion. Experience. Strategy. Results.</span>" +
-    '<span><a href="msv.html">Partnership MSV</a> · <a href="cards.html">Demo pass</a> · <a href="trailer.html">Trailer</a></span>' +
+    '<span><a href="msv.html">MSV Partnership</a> · <a href="cards.html">Demo pass</a> · <a href="trailer.html">Trailer</a></span>' +
     "</div></div></footer>";
 
   document.addEventListener("DOMContentLoaded", function () {

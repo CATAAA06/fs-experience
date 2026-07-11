@@ -41,12 +41,12 @@
 
   /* ---------- SETUP ---------- */
   var TYRES = {
-    soft:   { label: "Gomme Soft",  desc: "−0,8 s al giro, ma si consumano in fretta.", lap: -0.8, wear: 11 },
-    medium: { label: "Gomme Medium", desc: "Equilibrate: durano tutta la gara.",         lap: 0,    wear: 6.5 },
+    soft:   { label: "Soft tyres",  desc: "−0.8 s a lap, but they wear out fast.", lap: -0.8, wear: 11 },
+    medium: { label: "Medium tyres", desc: "Balanced: they last the whole race.",   lap: 0,    wear: 6.5 },
   };
   var AEROS = {
-    high: { label: "Alto carico", desc: "−0,5 s al giro, ma +20% consumo energia.", lap: -0.5, energyMul: 1.2 },
-    low:  { label: "Basso drag",  desc: "Nessun bonus tempo, ma −10% consumo energia.", lap: 0, energyMul: 0.9 },
+    high: { label: "High downforce", desc: "−0.5 s a lap, but +20% energy use.", lap: -0.5, energyMul: 1.2 },
+    low:  { label: "Low drag",       desc: "No time bonus, but −10% energy use.", lap: 0, energyMul: 0.9 },
   };
 
   function renderSetup() {
@@ -54,11 +54,11 @@
     root.innerHTML = "";
     root.appendChild(h(
       '<div class="g-setup">' +
-      "<h3>⚙️ Setup pre-gara</h3>" +
-      '<p class="muted small">Endurance · ' + TOTAL_LAPS + " giri · cambio pilota al giro " + DRIVER_CHANGE_LAP + "</p>" +
+      "<h3>⚙️ Pre-race setup</h3>" +
+      '<p class="muted small">Endurance · ' + TOTAL_LAPS + " laps · driver change on lap " + DRIVER_CHANGE_LAP + "</p>" +
       '<div class="grid grid-2" id="tyreRow"></div>' +
       '<div class="grid grid-2" id="aeroRow"></div>' +
-      '<div class="g-actions"><button class="btn btn-red" id="startBtn" disabled>🏁 Vai in griglia</button></div>' +
+      '<div class="g-actions"><button class="btn btn-red" id="startBtn" disabled>🏁 Go to the grid</button></div>' +
       "</div>"
     ));
 
@@ -77,7 +77,7 @@
     Object.keys(AEROS).forEach(function (k) { root.querySelector("#aeroRow").appendChild(choiceCard(k, AEROS[k], "aero")); });
     root.querySelector("#startBtn").addEventListener("click", function () {
       state.phase = "race";
-      addLog("Semaforo verde! Setup: " + TYRES[state.setup.tyre].label + " + " + AEROS[state.setup.aero].label + ".", "info");
+      addLog("Lights out! Setup: " + TYRES[state.setup.tyre].label + " + " + AEROS[state.setup.aero].label + ".", "info");
       renderRace();
     });
   }
@@ -91,8 +91,8 @@
     root.appendChild(h(
       "<div>" +
       '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;align-items:baseline">' +
-      "<h3>🏁 Endurance — giro <span id=\"lapNo\">0</span>/" + TOTAL_LAPS + "</h3>" +
-      '<span class="muted small" id="phaseMsg">Scegli il ritmo per il primo giro</span></div>' +
+      "<h3>🏁 Endurance — lap <span id=\"lapNo\">0</span>/" + TOTAL_LAPS + "</h3>" +
+      '<span class="muted small" id="phaseMsg">Choose your pace for the first lap</span></div>' +
       '<div id="trackWrap">' +
       '<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">' +
       '<path d="' + TRACK_D + '" fill="none" stroke="#2a2a30" stroke-width="18" stroke-linejoin="round"/>' +
@@ -100,16 +100,16 @@
       '<g id="dots"></g>' +
       "</svg></div>" +
       '<div class="g-bars">' +
-      '<div><div class="g-bar-label"><span>🛞 Gomme</span><span id="wearTxt">100%</span></div><div class="g-bar"><div id="wearBar" style="width:100%;background:var(--green)"></div></div></div>' +
-      '<div><div class="g-bar-label"><span>🔋 Energia</span><span id="enTxt">100%</span></div><div class="g-bar"><div id="enBar" style="width:100%;background:var(--red)"></div></div></div>' +
+      '<div><div class="g-bar-label"><span>🛞 Tyres</span><span id="wearTxt">100%</span></div><div class="g-bar"><div id="wearBar" style="width:100%;background:var(--green)"></div></div></div>' +
+      '<div><div class="g-bar-label"><span>🔋 Energy</span><span id="enTxt">100%</span></div><div class="g-bar"><div id="enBar" style="width:100%;background:var(--red)"></div></div></div>' +
       "</div>" +
       '<div class="g-actions">' +
-      '<button class="btn btn-gold" id="btnPush">🔥 Spingi</button>' +
-      '<button class="btn btn-red" id="btnNorm">➡️ Normale</button>' +
-      '<button class="btn btn-ghost" id="btnSave">🌱 Risparmia</button>' +
+      '<button class="btn btn-gold" id="btnPush">🔥 Push</button>' +
+      '<button class="btn btn-red" id="btnNorm">➡️ Normal</button>' +
+      '<button class="btn btn-ghost" id="btnSave">🌱 Save</button>' +
       "</div>" +
       '<div class="grid grid-2">' +
-      '<div class="table-scroll g-board"><table><thead><tr><th>Pos</th><th>Team</th><th>Distacco</th></tr></thead><tbody id="board"></tbody></table></div>' +
+      '<div class="table-scroll g-board"><table><thead><tr><th>Pos</th><th>Team</th><th>Gap</th></tr></thead><tbody id="board"></tbody></table></div>' +
       '<div class="g-log" id="log"></div>' +
       "</div></div>"
     ));
@@ -178,14 +178,14 @@
     if (Math.random() < risk) {
       var pen = rnd(1.5, 3.5);
       lapTime += pen;
-      event = { txt: "Cono colpito! +" + pen.toFixed(1) + " s di penalità.", cls: "bad" };
+      event = { txt: "Cone hit! +" + pen.toFixed(1) + " s penalty.", cls: "bad" };
     }
 
     // energia esaurita → modalità limp
     state.energy = Math.max(0, state.energy - enUse);
     if (state.energy <= 0) {
       lapTime += 4;
-      event = { txt: "🔋 Energia esaurita: modalità risparmio forzata (+4 s).", cls: "bad" };
+      event = { txt: "🔋 Energy depleted: forced save mode (+4 s).", cls: "bad" };
     }
     state.tyreWear = Math.min(100, state.tyreWear + wearAdd);
 
@@ -193,7 +193,7 @@
     var changeMsg = null;
     if (state.lap === DRIVER_CHANGE_LAP) {
       lapTime += 20;
-      changeMsg = "🔄 Cambio pilota obbligatorio: +20 s per tutti.";
+      changeMsg = "🔄 Mandatory driver change: +20 s for everyone.";
     }
 
     state.youTotal += lapTime;
@@ -203,13 +203,13 @@
       var rt = r.base + rnd(-0.3, 0.4);
       r.wear += rnd(5.5, 8);
       if (r.wear > 65) rt += (r.wear - 65) * 0.06;
-      if (Math.random() < 0.05) { rt += rnd(1.5, 4); addLog(r.name + " sbaglia e perde tempo!", "good"); }
+      if (Math.random() < 0.05) { rt += rnd(1.5, 4); addLog(r.name + " makes a mistake and loses time!", "good"); }
       if (state.lap === DRIVER_CHANGE_LAP) rt += 20;
       r.total += rt;
     });
 
-    var choiceTxt = choice === "push" ? "🔥 Spingi" : choice === "save" ? "🌱 Risparmia" : "➡️ Normale";
-    addLog("Giro " + state.lap + " (" + choiceTxt + "): " + fmt(lapTime), lapTime < 75 ? "good" : "");
+    var choiceTxt = choice === "push" ? "🔥 Push" : choice === "save" ? "🌱 Save" : "➡️ Normal";
+    addLog("Lap " + state.lap + " (" + choiceTxt + "): " + fmt(lapTime), lapTime < 75 ? "good" : "");
     if (changeMsg) addLog(changeMsg, "info");
     if (event) addLog(event.txt, event.cls);
 
@@ -218,14 +218,14 @@
       document.getElementById("lapNo").textContent = state.lap;
       if (state.lap >= TOTAL_LAPS) return endRace();
       state.phase = "race";
-      document.getElementById("phaseMsg").textContent = "Scegli il ritmo per il giro " + (state.lap + 1);
+      document.getElementById("phaseMsg").textContent = "Choose your pace for lap " + (state.lap + 1);
     });
   }
 
   function animateLap(done) {
     // done() è garantito dal timeout: la rAF anima solo i pallini
     var start = Date.now(), DUR = 1400, finished = false;
-    document.getElementById("phaseMsg").textContent = "In pista…";
+    document.getElementById("phaseMsg").textContent = "On track…";
     function step() {
       if (finished) return;
       var f = Math.min(1, (Date.now() - start) / DUR);
@@ -238,7 +238,7 @@
 
   /* ---------- classifica / barre / log ---------- */
   function standings() {
-    var all = [{ name: "Il tuo team", total: state.youTotal, you: true }]
+    var all = [{ name: "Your team", total: state.youTotal, you: true }]
       .concat(state.rivals.map(function (r) { return { name: r.name, total: r.total, you: false }; }));
     all.sort(function (a, b) { return a.total - b.total; });
     return all;
@@ -281,17 +281,17 @@
     var all = standings();
     var pos = all.findIndex(function (x) { return x.you; }) + 1;
     var medal = pos === 1 ? "🏆" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : "🏁";
-    var msg = pos === 1 ? "Vittoria! Strategia perfetta, ingegnere."
-      : pos <= 3 ? "Podio! Il team festeggia nel paddock."
-      : "Gara finita. Nel gioco completo potrai sviluppare la macchina e riprovarci.";
+    var msg = pos === 1 ? "Win! Perfect strategy, engineer."
+      : pos <= 3 ? "Podium! The team celebrates in the paddock."
+      : "Race over. In the full game you'll develop the car and try again.";
     var box = h(
       '<div class="card card-accent" style="margin-top:1rem;text-align:center">' +
       '<div style="font-size:2.6rem">' + medal + "</div>" +
       "<h3>P" + pos + " — " + fmt(state.youTotal) + "</h3>" +
       '<p class="muted">' + msg + "</p>" +
       '<div class="btn-row" style="justify-content:center">' +
-      '<button class="btn btn-red" id="againBtn">↺ Rigioca</button>' +
-      '<a class="btn btn-gold" href="fs-lab.html">Vivilo dal vivo con FS-X Lab</a>' +
+      '<button class="btn btn-red" id="againBtn">↺ Play again</button>' +
+      '<a class="btn btn-gold" href="fs-lab.html">Live it for real with FS-X Lab</a>' +
       "</div></div>"
     );
     el.root.appendChild(box);
@@ -299,7 +299,7 @@
       state = newState();
       renderSetup();
     });
-    document.getElementById("phaseMsg").textContent = "Bandiera a scacchi!";
+    document.getElementById("phaseMsg").textContent = "Chequered flag!";
     updateBoard();
   }
 
