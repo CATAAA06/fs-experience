@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FS-X — Demo access passes (printable)</title>
+<meta name="description" content="Printable FS-X demo access passes with QR code — hand them to the judges to play the FS-X Manager demo.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* pagina card: sfondo scuro a schermo, bianco in stampa */
+  .cards-toolbar { max-width: var(--maxw); margin: 0 auto 1.4rem; padding: 0 1.2rem; }
+  .cards-grid {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 1.2rem 3rem;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+  }
+  .pass {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #141418 0%, #0a0a0c 60%);
+    border: 1px solid var(--line); color: var(--text);
+    display: flex; min-height: 230px;
+  }
+  .pass::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    background: var(--red); box-shadow: 0 0 22px rgba(255,30,45,0.6);
+  }
+  .pass-left { flex: 1; padding: 1.4rem 1.4rem 1.4rem 1.7rem; display: flex; flex-direction: column; }
+  .pass-logo { font-weight: 900; font-style: italic; font-size: 1.5rem; letter-spacing: 0.02em; }
+  .pass-logo .x { color: var(--red); }
+  .pass-kicker { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-top: 0.5rem; font-weight: 700; }
+  .pass-title { font-size: 1.35rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-top: 0.5rem; }
+  .pass-sub { color: var(--muted); font-size: 0.82rem; margin-top: 0.5rem; flex: 1; }
+  .pass-tagline { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; }
+  .pass-tagline .dot { color: var(--red); }
+  .pass-qr {
+    width: 168px; flex-shrink: 0; background: #fff; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 0.9rem; gap: 0.4rem;
+  }
+  .pass-qr img { width: 128px; height: 128px; }
+  .pass-qr span { color: #0a0a0c; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
+  .pass-qr small { color: #555; font-size: 0.55rem; }
+
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; }
+    .nav, .partners, .cards-toolbar { display: none !important; }
+    .cards-grid { gap: 8mm; padding: 0; }
+    .pass { border-color: #ccc; background: #0a0a0c; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  }
+  @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+</style>
+<script src="shared.js"></script>
+</head>
+<body>
+
+<div class="cards-toolbar">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <div>
+      <h3 style="margin:0">🎫 Demo access passes</h3>
+      <p class="muted small" style="margin:0">Stampa questa pagina (Ctrl/Cmd + P) e distribuisci i pass ai giudici: scansione del QR → demo FS-X Manager.</p>
+    </div>
+    <button class="btn btn-red" onclick="window.print()">🖨️ Stampa i pass</button>
+  </div>
+</div>
+
+<div class="cards-grid" id="cardsGrid"></div>
+
+<script>
+(function () {
+  var qr = "assets/qr-demo.png";
+  var url = "cataaa06.github.io/fs-experience";
+  var card =
+    '<div class="pass">' +
+      '<div class="pass-left">' +
+        '<div class="pass-logo">FS<span class="x">-X</span></div>' +
+        '<div class="pass-kicker">Judge Demo Pass</div>' +
+        '<div class="pass-title">Play the<br>FS-X Manager demo</div>' +
+        '<div class="pass-sub">Scan the code to run the playable Endurance Challenge — F1 Manager, Formula Student edition.</div>' +
+        '<div class="pass-tagline">Passion<span class="dot">.</span> Experience<span class="dot">.</span> Strategy<span class="dot">.</span> Results<span class="dot">.</span></div>' +
+      '</div>' +
+      '<div class="pass-qr">' +
+        '<img src="' + qr + '" alt="QR code to the FS-X Manager demo">' +
+        '<span>Scan to play</span>' +
+        '<small>' + url + '</small>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("cardsGrid").innerHTML = new Array(6).join(card) + card; // 6 pass
+})();
+</script>
+
+</body>
+</html>

@@ -3,6 +3,7 @@
 (function () {
   var pages = [
     ["index.html", "Chi siamo"],
+    ["msv.html", "Partnership MSV"],
     ["game.html", "Il Videogioco"],
     ["experience.html", "FS-Xperience"],
     ["fs-lab.html", "FS-X Lab"],
@@ -42,7 +43,7 @@
     logoRow(["Monza", "Imola", "Misano", "Mugello", "Vallelunga", "Varano"], "logo-circuit") +
     '<div class="footer-base">' +
     "<span>© 2026 FS-X · Passion. Experience. Strategy. Results.</span>" +
-    '<span><a href="social.html">Social</a> · <a href="team.html">Il Team</a> · <a href="fs-lab.html">Prenota FS-X Lab</a></span>' +
+    '<span><a href="msv.html">Partnership MSV</a> · <a href="cards.html">Demo pass</a> · <a href="trailer.html">Trailer</a></span>' +
     "</div></div></footer>";
 
   document.addEventListener("DOMContentLoaded", function () {

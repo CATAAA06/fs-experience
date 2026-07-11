@@ -303,11 +303,33 @@
     updateBoard();
   }
 
+  /* ---------- TRAILER / attract mode (autoplay in loop) ---------- */
+  function trailerLoop() {
+    state = newState();
+    state.setup.tyre = Math.random() < 0.5 ? "soft" : "medium";
+    state.setup.aero = Math.random() < 0.5 ? "high" : "low";
+    state.phase = "race";
+    renderRace();
+    var banner = document.getElementById("trailerBanner");
+    if (banner) banner.textContent = "SETUP: " + TYRES[state.setup.tyre].label + " · " + AEROS[state.setup.aero].label;
+    var timer = setInterval(function () {
+      if (state.phase === "race") {
+        // AI: spinge se gomme/energia ok, gestisce se energia bassa
+        var c = state.energy < 18 ? "save" : (state.tyreWear < 62 && state.energy > 32 ? "push" : "norm");
+        playLap(c);
+      } else if (state.phase === "end") {
+        clearInterval(timer);
+        setTimeout(trailerLoop, 4200);
+      }
+    }, 1600);
+  }
+
   /* ---------- avvio ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     el.root = document.getElementById("game");
     if (!el.root) return;
     state = newState();
+    if (window.FSX_TRAILER) { trailerLoop(); return; }
     renderSetup();
   });
 })();

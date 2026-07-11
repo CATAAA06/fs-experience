@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FS-X Manager — Trailer</title>
+<meta name="description" content="Trailer autoplay della demo FS-X Manager, pronto per la presentazione.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background:
+    radial-gradient(1000px 500px at 50% -10%, rgba(255,30,45,0.12), transparent 60%),
+    var(--bg);
+    min-height: 100vh; }
+  .trailer-wrap { max-width: 980px; margin: 0 auto; padding: 2.4rem 1.2rem 3rem; }
+  .trailer-head { text-align: center; margin-bottom: 1.4rem; }
+  .trailer-logo { font-weight: 900; font-style: italic; font-size: 2.4rem; letter-spacing: 0.02em; }
+  .trailer-logo .x { color: var(--red); }
+  .trailer-head .kicker { display: inline-block; margin-top: 0.6rem; }
+  .trailer-head .kicker::after { margin: 0.45rem auto 0; }
+  .trailer-head h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-top: 0.6rem; }
+  #trailerBanner { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.06em; margin-top: 0.6rem; min-height: 1.2em; }
+  .trailer-foot { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 1.4rem; }
+  .trailer-foot .tagline { justify-content: center; }
+</style>
+</head>
+<body>
+
+<div class="trailer-wrap">
+  <div class="trailer-head">
+    <div class="trailer-logo">FS<span class="x">-X</span> MANAGER</div>
+    <span class="kicker">Anteprima gioco · F1 Manager, Formula Student edition</span>
+    <h1>Gestisci il team. <span class="hl">Vinci</span> l'endurance.</h1>
+    <div id="trailerBanner"></div>
+  </div>
+
+  <div id="game"><!-- montato in autoplay da game.js --></div>
+
+  <div class="trailer-foot">
+    <p class="tagline" style="display:flex;gap:0.35rem;flex-wrap:wrap">Passion<span class="dot" style="color:var(--red)">.</span> Experience<span class="dot" style="color:var(--red)">.</span> Strategy<span class="dot" style="color:var(--red)">.</span> Results<span class="dot" style="color:var(--red)">.</span></p>
+    <p style="margin-top:0.4rem">cataaa06.github.io/fs-experience</p>
+  </div>
+</div>
+
+<script>window.FSX_TRAILER = true;</script>
+<script src="game.js"></script>
+</body>
+</html>
