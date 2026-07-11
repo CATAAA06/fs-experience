@@ -4,9 +4,9 @@
   var pages = [
     ["index.html", "Chi siamo"],
     ["game.html", "Il Videogioco"],
-    ["experience.html", "FS Experience"],
-    ["fs-lab.html", "FS Lab"],
-    ["fs-event.html", "FS Event"],
+    ["experience.html", "FS-Xperience"],
+    ["fs-lab.html", "FS-X Lab"],
+    ["fs-event.html", "FS-X Event"],
     ["car.html", "La Macchina"],
     ["social.html", "Social"],
     ["team.html", "Il Team"],
@@ -15,7 +15,7 @@
 
   var nav =
     '<nav class="nav"><div class="nav-inner">' +
-    '<a class="nav-logo" href="index.html"><span class="fs">FS</span> <span class="xp">EXPERIENCE</span></a>' +
+    '<a class="nav-logo" href="index.html"><span class="fs">FS</span><span class="xp">-X</span></a>' +
     '<div class="nav-links">' +
     pages
       .map(function (p) {
@@ -24,10 +24,10 @@
       .join("") +
     "</div></div></nav>";
 
-  function logoRow(names) {
+  function logoRow(names, extra) {
     return (
       '<div class="logo-row">' +
-      names.map(function (n) { return '<div class="logo-ph">' + n + "</div>"; }).join("") +
+      names.map(function (n) { return '<div class="logo-ph' + (extra ? " " + extra : "") + '">' + n + "</div>"; }).join("") +
       "</div>"
     );
   }
@@ -39,10 +39,10 @@
     "<h4>Partner tecnici</h4>" +
     logoRow(["Partner Tecnico 1", "Partner Tecnico 2", "Partner Tecnico 3"]) +
     "<h4>Circuiti</h4>" +
-    logoRow(["Circuito 1", "Circuito 2", "Circuito 3"]) +
+    logoRow(["Monza", "Imola", "Misano", "Mugello", "Vallelunga", "Varano"], "logo-circuit") +
     '<div class="footer-base">' +
-    "<span>© 2026 FS Experience · Nata dalla passione Formula Student</span>" +
-    '<span><a href="social.html">Social</a> · <a href="team.html">Il Team</a> · <a href="fs-lab.html">Prenota FS Lab</a></span>' +
+    "<span>© 2026 FS-X · Passion. Experience. Strategy. Results.</span>" +
+    '<span><a href="social.html">Social</a> · <a href="team.html">Il Team</a> · <a href="fs-lab.html">Prenota FS-X Lab</a></span>' +
     "</div></div></footer>";
 
   document.addEventListener("DOMContentLoaded", function () {

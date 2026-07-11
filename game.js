@@ -8,7 +8,7 @@
   var DRIVER_CHANGE_LAP = 5; // regolamento FS: cambio pilota a metà endurance
 
   var RIVALS = [
-    { name: "TU Delft Racing", base: 74.6, col: "#e8434f" },
+    { name: "TU Delft Racing", base: 74.6, col: "#4aa3ff" },
     { name: "Stuttgart Motorsport", base: 74.9, col: "#f2c94c" },
     { name: "PoliTo Racing", base: 75.4, col: "#35c46f" },
     { name: "ETH Zurich FS", base: 75.8, col: "#b06ef2" },
@@ -58,7 +58,7 @@
       '<p class="muted small">Endurance · ' + TOTAL_LAPS + " giri · cambio pilota al giro " + DRIVER_CHANGE_LAP + "</p>" +
       '<div class="grid grid-2" id="tyreRow"></div>' +
       '<div class="grid grid-2" id="aeroRow"></div>' +
-      '<div class="g-actions"><button class="btn btn-cyan" id="startBtn" disabled>🏁 Vai in griglia</button></div>' +
+      '<div class="g-actions"><button class="btn btn-red" id="startBtn" disabled>🏁 Vai in griglia</button></div>' +
       "</div>"
     ));
 
@@ -95,17 +95,17 @@
       '<span class="muted small" id="phaseMsg">Scegli il ritmo per il primo giro</span></div>' +
       '<div id="trackWrap">' +
       '<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="' + TRACK_D + '" fill="none" stroke="#24334f" stroke-width="18" stroke-linejoin="round"/>' +
-      '<path id="trackPath" d="' + TRACK_D + '" fill="none" stroke="#0b1220" stroke-width="12" stroke-linejoin="round" stroke-dasharray="4 8"/>' +
+      '<path d="' + TRACK_D + '" fill="none" stroke="#2a2a30" stroke-width="18" stroke-linejoin="round"/>' +
+      '<path id="trackPath" d="' + TRACK_D + '" fill="none" stroke="#0a0a0c" stroke-width="12" stroke-linejoin="round" stroke-dasharray="4 8"/>' +
       '<g id="dots"></g>' +
       "</svg></div>" +
       '<div class="g-bars">' +
       '<div><div class="g-bar-label"><span>🛞 Gomme</span><span id="wearTxt">100%</span></div><div class="g-bar"><div id="wearBar" style="width:100%;background:var(--green)"></div></div></div>' +
-      '<div><div class="g-bar-label"><span>🔋 Energia</span><span id="enTxt">100%</span></div><div class="g-bar"><div id="enBar" style="width:100%;background:var(--cyan)"></div></div></div>' +
+      '<div><div class="g-bar-label"><span>🔋 Energia</span><span id="enTxt">100%</span></div><div class="g-bar"><div id="enBar" style="width:100%;background:var(--red)"></div></div></div>' +
       "</div>" +
       '<div class="g-actions">' +
-      '<button class="btn btn-orange" id="btnPush">🔥 Spingi</button>' +
-      '<button class="btn btn-cyan" id="btnNorm">➡️ Normale</button>' +
+      '<button class="btn btn-gold" id="btnPush">🔥 Spingi</button>' +
+      '<button class="btn btn-red" id="btnNorm">➡️ Normale</button>' +
       '<button class="btn btn-ghost" id="btnSave">🌱 Risparmia</button>' +
       "</div>" +
       '<div class="grid grid-2">' +
@@ -117,7 +117,7 @@
     // pallini in pista
     var dots = root.querySelector("#dots");
     var youDot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    youDot.setAttribute("r", "8"); youDot.setAttribute("fill", "#1ba3e0");
+    youDot.setAttribute("r", "8"); youDot.setAttribute("fill", "#ff1e2d");
     youDot.setAttribute("stroke", "#fff"); youDot.setAttribute("stroke-width", "2");
     dots.appendChild(youDot);
     el.youDot = youDot;
@@ -259,11 +259,11 @@
     var w = 100 - state.tyreWear;
     var wb = document.getElementById("wearBar");
     wb.style.width = w + "%";
-    wb.style.background = w > 45 ? "var(--green)" : w > 20 ? "var(--orange)" : "var(--red)";
+    wb.style.background = w > 45 ? "var(--green)" : w > 20 ? "var(--gold)" : "var(--danger)";
     document.getElementById("wearTxt").textContent = Math.round(w) + "%";
     var eb = document.getElementById("enBar");
     eb.style.width = state.energy + "%";
-    eb.style.background = state.energy > 30 ? "var(--cyan)" : "var(--red)";
+    eb.style.background = state.energy > 30 ? "var(--red)" : "var(--danger)";
     document.getElementById("enTxt").textContent = Math.round(state.energy) + "%";
   }
 
@@ -290,8 +290,8 @@
       "<h3>P" + pos + " — " + fmt(state.youTotal) + "</h3>" +
       '<p class="muted">' + msg + "</p>" +
       '<div class="btn-row" style="justify-content:center">' +
-      '<button class="btn btn-cyan" id="againBtn">↺ Rigioca</button>' +
-      '<a class="btn btn-orange" href="fs-lab.html">Provalo dal vivo a FS Lab</a>' +
+      '<button class="btn btn-red" id="againBtn">↺ Rigioca</button>' +
+      '<a class="btn btn-gold" href="fs-lab.html">Vivilo dal vivo con FS-X Lab</a>' +
       "</div></div>"
     );
     el.root.appendChild(box);

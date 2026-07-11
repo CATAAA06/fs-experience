@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FS Experience — Le due opzioni</title>
-<meta name="description" content="FS Experience si divide in due: FS Lab, l'esperienza prenotabile nel nostro spazio, e FS Event, il tour negli eventi motorsport.">
+<title>FS-Xperience — Drive. Learn. Feel the race.</title>
+<meta name="description" content="FS-Xperience si divide in due: FS-X Lab, per entrare nel mondo dell'ingegneria, e FS-X Event, per guidare una vera monoposto Formula Student.">
 <link rel="stylesheet" href="styles.css">
 <script src="shared.js"></script>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero hero-img" style="background-image:url('assets/car-dark.png')">
   <div class="hero-inner">
-    <span class="kicker">FS Experience</span>
-    <h1>Un'esperienza, <span class="hl">due modi</span> per viverla.</h1>
+    <span class="kicker">FS-Xperience</span>
+    <h1><span class="hl">FS-X</span> Experience</h1>
+    <p class="tagline">Drive<span class="dot">.</span> Learn<span class="dot">.</span> Feel the race<span class="dot">.</span></p>
     <p class="lead">
-      FS Experience porta il mondo Formula Student fuori dal paddock: simulatore
-      professionale, il nostro videogioco manageriale e la monoposto vera da vedere da
-      vicino. Scegli come viverla: vieni tu da noi, oppure trovaci agli eventi.
+      Il mondo Formula Student fuori dal paddock: due formati per viverlo davvero.
+      Entra nel team come ingegnere per un giorno, oppure mettiti al volante di una
+      vera monoposto sui circuiti più belli d'Italia.
     </p>
   </div>
 </header>
@@ -26,57 +27,65 @@
 
   <section class="grid grid-2 section" style="margin-top:0">
 
-    <div class="card card-accent" style="display:flex;flex-direction:column">
-      <span class="icon">🧪</span>
-      <h3 style="font-size:1.4rem">FS Lab</h3>
-      <p><span class="badge badge-cyan">SU PRENOTAZIONE</span></p>
-      <p class="muted" style="margin-top:0.8rem;flex:1">
-        L'esperienza completa nel nostro spazio: sessioni al simulatore con telemetria,
-        il videogioco manageriale in anteprima e il dietro le quinte di una vera
-        monoposto Formula Student. Perfetto per singoli, gruppi, scuole e team building
-        aziendali.
-      </p>
+    <div class="card card-glow" style="display:flex;flex-direction:column">
+      <span class="icon">🧑‍🔧</span>
+      <h3 style="font-size:1.4rem">FS <span style="color:var(--red)">LAB</span></h3>
+      <p class="muted" style="font-style:italic">Step into the world of engineering and become part of the team.</p>
+      <div class="grid grid-2" style="margin:1rem 0;gap:0.6rem">
+        <div class="muted small">👥 Engineer for a day</div>
+        <div class="muted small">📊 Telemetry sessions</div>
+        <div class="muted small">🎓 Technical briefing</div>
+        <div class="muted small">🎛️ Hands-on experience</div>
+      </div>
+      <p class="muted small" style="flex:1">Lavora accanto agli ingegneri, analizza la
+      telemetria, scopri come dati, progetto e strategia si incontrano in pista. Con
+      certificato ufficiale di partecipazione FS-X Lab.</p>
       <div class="btn-row">
-        <a class="btn btn-cyan" href="fs-lab.html">Dettagli, prezzi e prenotazione →</a>
+        <a class="btn btn-red" href="fs-lab.html">Dettagli, prezzo e prenotazione →</a>
       </div>
     </div>
 
-    <div class="card card-accent-o" style="display:flex;flex-direction:column">
-      <span class="icon">🎪</span>
-      <h3 style="font-size:1.4rem">FS Event</h3>
-      <p><span class="badge badge-orange">IN TOUR</span></p>
-      <p class="muted" style="margin-top:0.8rem;flex:1">
-        FS Experience viaggia: portiamo simulatore, gioco e monoposto nelle competizioni
-        Formula Student, nelle fiere e negli eventi motorsport. Vieni a trovarci allo
-        stand e sfida i membri del team in pista virtuale.
-      </p>
+    <div class="card" style="display:flex;flex-direction:column">
+      <span class="icon">🏎️</span>
+      <h3 style="font-size:1.4rem">FS <span style="color:var(--red)">EVENT</span></h3>
+      <p class="muted" style="font-style:italic">Get behind the wheel and live the ultimate track experience.</p>
+      <div class="grid grid-2" style="margin:1rem 0;gap:0.6rem">
+        <div class="muted small">🏁 Track sessions</div>
+        <div class="muted small">🪖 Professional coaching</div>
+        <div class="muted small">⏱️ Performance data</div>
+        <div class="muted small">🚩 Unforgettable experience</div>
+      </div>
+      <p class="muted small" style="flex:1">Guida una vera monoposto Formula Student su
+      circuiti professionali: sessioni in pista, coach al tuo fianco e i tuoi dati
+      analizzati come un pilota vero.</p>
       <div class="btn-row">
-        <a class="btn btn-orange" href="fs-event.html">Dettagli e calendario eventi →</a>
+        <a class="btn btn-red" href="fs-event.html">Dettagli, prezzo e calendario →</a>
       </div>
     </div>
 
   </section>
 
   <section class="section">
-    <h2>Cosa trovi in <span class="hl">entrambe</span></h2>
-    <div class="grid grid-3">
+    <div class="grid grid-4">
       <div class="card">
-        <span class="icon">🕹️</span>
-        <h3>Simulatore di guida</h3>
-        <p class="muted">Postazione professionale con i tracciati reali delle
-        competizioni Formula Student.</p>
+        <span class="icon">🛡️</span>
+        <h3>Safety first</h3>
+        <p class="muted small">Standard di sicurezza di massimo livello, sempre.</p>
       </div>
       <div class="card">
-        <span class="icon">📊</span>
-        <h3>Telemetria live</h3>
-        <p class="muted">Analizza i tuoi giri come un vero ingegnere di pista:
-        traiettorie, frenate, confronto con i tempi del team.</p>
+        <span class="icon">👥</span>
+        <h3>Expert team</h3>
+        <p class="muted small">Istruttori professionisti e ingegneri del team.</p>
+      </div>
+      <div class="card">
+        <span class="icon">📅</span>
+        <h3>Premium experience</h3>
+        <p class="muted small">Attività su misura per singoli e gruppi.</p>
       </div>
       <div class="card">
         <span class="icon">🏆</span>
-        <h3>Classifiche e sfide</h3>
-        <p class="muted">Ogni sessione entra in classifica. Batti il tempo di
-        riferimento e vinci gadget del team.</p>
+        <h3>Built for passion</h3>
+        <p class="muted small">Powered by motorsport, driven by you.</p>
       </div>
     </div>
   </section>

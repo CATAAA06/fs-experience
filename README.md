@@ -1,6 +1,8 @@
-# FS Experience
+# FS-X
 
-Il mondo Formula Student, per tutti: un videogioco manageriale (**FS Manager**, stile F1 Manager ma Formula Student) e le esperienze dal vivo **FS Lab** (su prenotazione) e **FS Event** (in tour negli eventi).
+*Passion. Experience. Strategy. Results.*
+
+Il mondo Formula Student, per tutti: un videogioco manageriale (**FS-X Manager**, stile F1 Manager ma Formula Student) e le esperienze reali di **FS-Xperience** — **FS-X Lab** (engineer for a day) e **FS-X Event** (guida una vera monoposto FS in pista). Tema brand: nero + rosso + oro, dal deck ufficiale FS-X.
 
 🌐 **Sito live:** https://cataaa06.github.io/fs-experience/
 

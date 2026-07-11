@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Il Videogioco — FS Manager (anteprima + demo)</title>
-<meta name="description" content="FS Manager: il manageriale in stile F1 Manager ambientato nella Formula Student. Guarda l'anteprima e gioca la demo nel browser.">
+<title>Il Videogioco — FS-X Manager (anteprima + demo)</title>
+<meta name="description" content="FS-X Manager: il manageriale in stile F1 Manager ambientato nella Formula Student. Guarda l'anteprima e gioca la demo nel browser.">
 <link rel="stylesheet" href="styles.css">
 <script src="shared.js"></script>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero hero-img" style="background-image:url('assets/car-dark.png')">
   <div class="hero-inner">
     <span class="kicker">Il Videogioco</span>
-    <h1><span class="hl">FS Manager</span> —<br>gestisci il tuo team Formula Student.</h1>
+    <h1><span class="hl">FS-X Manager</span> —<br>gestisci il tuo team.</h1>
     <p class="lead">
       Come F1 Manager, ma nel mondo Formula Student: budget da studente, sponsor da
       convincere, monoposto da progettare e gare da vincere. Ogni scelta conta — dal
       CAD alla strategia dell'endurance.
     </p>
     <div class="btn-row">
-      <a class="btn btn-cyan" href="#demo">🎮 Gioca la demo</a>
+      <a class="btn btn-red" href="#demo">🎮 Gioca la demo</a>
       <a class="btn btn-ghost" href="#anteprima">Scopri il gioco</a>
     </div>
   </div>
@@ -29,8 +29,16 @@
 <main class="wrap">
 
   <section class="section" id="anteprima" style="margin-top:0">
-    <h2>Anteprima del <span class="hl">gioco completo</span></h2>
-    <div class="grid grid-3">
+    <div class="grid grid-2" style="align-items:center">
+      <div>
+        <h2>Anteprima del <span class="hl">gioco completo</span></h2>
+        <p class="muted">Il gioco è connesso al mondo reale FS-X: la macchina, i
+        tracciati e i dati di telemetria sono quelli veri del team. Su PC, tablet e
+        browser.</p>
+      </div>
+      <div class="photo" style="background:#fff"><img src="assets/sim-screens.png" alt="FS-X Manager su laptop, monitor e tablet"></div>
+    </div>
+    <div class="grid grid-3" style="margin-top:1.2rem">
       <div class="card">
         <span class="icon">💶</span>
         <h3>Gestione budget e sponsor</h3>
